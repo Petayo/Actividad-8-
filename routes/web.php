@@ -1,20 +1,12 @@
 <?php
 
-use App\Models\Character;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UniverseController;
+use App\Http\Controllers\SuperheroController;
 
-// Ruta principal: Ver héroes con su universo
 Route::get('/', function () {
-    return Character::with('universe')->get();
+    return redirect('/universes');
 });
 
-// Ruta para probar que puedes crear uno nuevo
-Route::get('/crear', function () {
-    Character::create([
-        'name' => 'Iron Man',
-        'real_name' => 'Tony Stark',
-        'gender' => 'Male',
-        'id_universe' => 1 
-    ]);
-    return "Héroe creado exitosamente";
-});
+Route::resource('universes', UniverseController::class);
+Route::resource('superheroes', SuperheroController::class);
